@@ -61,9 +61,9 @@ export default function MissionView({ mission, onComplete }: Props) {
       </header>
 
       {/* Body: split narrative + editor */}
-      <div className="flex flex-1 overflow-hidden flex-col md:flex-row">
+      <div className="flex flex-1 overflow-y-auto md:overflow-hidden flex-col md:flex-row">
         {/* Left: narrative + briefing + test runner */}
-        <div className="w-full md:w-2/5 flex flex-col border-b md:border-b-0 md:border-r border-border overflow-y-auto">
+        <div className="w-full md:w-2/5 flex flex-col border-b md:border-b-0 md:border-r border-border md:overflow-y-auto">
           {/* Narrative */}
           <div className="p-4 border-b border-border">
             <div className="flex items-center gap-2 mb-2">
