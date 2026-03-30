@@ -19,6 +19,9 @@ import comm04 from './module-05/comm-04'
 import core01 from './module-06/core-01'
 import core02 from './module-06/core-02'
 import core03 from './module-06/core-03'
+import launch01 from './module-07/launch-01'
+import launch02 from './module-07/launch-02'
+import launch03 from './module-07/launch-03'
 import type { Mission } from '../../types/mission'
 
 export const missions: Mission[] = [
@@ -28,4 +31,5 @@ export const missions: Mission[] = [
   reactor01, reactor02, reactor03, reactor04, reactor05,
   comm01, comm02, comm03, comm04,
   core01, core02, core03,
+  launch01, launch02, launch03,
 ]
