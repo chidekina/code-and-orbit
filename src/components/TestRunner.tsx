@@ -6,8 +6,8 @@ function stripTS(code: string): string {
   return code
     .split('\n')
     .filter(line => !/^\s*abstract\s+\w+.*;\s*$/.test(line))
-    .filter(line => !/^\s*(private|public|protected|readonly)\s+\w+(\??)\s*:\s*\w/.test(line))
-    .filter(line => !/^\s*\w+(\??)\s*:\s*(string|number|boolean|void|any|never|unknown)\s*[;=]/.test(line))
+    .filter(line => line.includes('constructor') || !/^\s*(private|public|protected|readonly)\s+\w+(\??)\s*:\s*\w/.test(line))
+    .filter(line => line.includes('constructor') || !/^\s*\w+(\??)\s*:\s*(string|number|boolean|void|any|never|unknown)\s*[;=]/.test(line))
     .join('\n')
     .replace(/\babstract\s+/g, '')
     .replace(/\b(private|public|protected|readonly)\s+(?=\w)/g, '')
