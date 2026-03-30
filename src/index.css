@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-void: #0a0d14;
+  --color-panel: #0f1320;
+  --color-border: #1e2a40;
+  --color-cyan: #00e5ff;
+  --color-cyan-dim: #00b8cc;
+  --color-text: #c8d8e8;
+  --color-text-dim: #7a8fa8;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--color-void);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+}
