@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react'
-import { Menu } from 'lucide-react'
+import { Menu, ChevronLeft, ChevronRight } from 'lucide-react'
 import StarMap from './components/StarMap'
 import MissionView from './components/MissionView'
 import { missions } from './data/missions'
@@ -7,6 +7,7 @@ import { missions } from './data/missions'
 export default function App() {
   const [currentId, setCurrentId] = useState(missions[0].id)
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
 
   const mission = missions.find(m => m.id === currentId) ?? missions[0]
 
@@ -25,8 +26,19 @@ export default function App() {
   return (
     <div className="flex h-screen overflow-hidden bg-void">
       {/* Desktop sidebar */}
-      <div className="hidden md:flex w-64 shrink-0">
-        <StarMap currentId={currentId} onSelect={handleSelect} />
+      <div className={`hidden md:flex shrink-0 relative transition-all duration-300 ${sidebarCollapsed ? 'w-12' : 'w-64'}`}>
+        <div className={`w-full overflow-hidden ${sidebarCollapsed ? 'opacity-0 pointer-events-none' : 'opacity-100'} transition-opacity duration-200`}>
+          <StarMap currentId={currentId} onSelect={handleSelect} />
+        </div>
+        <button
+          onClick={() => setSidebarCollapsed(v => !v)}
+          className="absolute -right-3 top-6 z-10 w-6 h-6 rounded-full bg-panel border border-border flex items-center justify-center text-text-dim hover:text-cyan hover:border-cyan/50 transition-colors"
+          title={sidebarCollapsed ? 'Expandir menu' : 'Minimizar menu'}
+        >
+          {sidebarCollapsed
+            ? <ChevronRight className="w-3 h-3" />
+            : <ChevronLeft className="w-3 h-3" />}
+        </button>
       </div>
 
       {/* Mobile sidebar drawer */}
