@@ -12,7 +12,7 @@ function stripTS(code: string): string {
     .replace(/\babstract\s+/g, '')
     .replace(/\b(private|public|protected|readonly)\s+(?=\w)/g, '')
     .replace(/\bdeclare\s+/g, '')
-    .replace(/\binterface\s+\w+\s*\{[^}]*\}/gs, '')
+    .replace(/\binterface\s+\w+(\s+extends\s+[\w,\s]+)?\s*\{[^}]*\}/gs, '')
     .replace(/\)\s*:\s*\w+(\[\])?\s*(?=[{;,])/g, ') ')
     .replace(/(\w+)\s*\??\s*:\s*[\w<>\[\]|& ]+(?=[,)])/g, '$1')
     .replace(/:\s*(string|number|boolean|void|object|any|never|unknown)(\[\])?\b/g, '')
